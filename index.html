@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HelpHub UG</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{margin:0;background:#F6F7FB;color:#111827;font-size:13px;line-height:1.5}
+a{text-decoration:none;color:#0B5ED7;font-size:13px}
+h1{font-size:20px;font-weight:700;line-height:1.3;margin:8px 0}
+h2{font-size:17px;font-weight:700;margin:14px 0 9px}
+h3{font-size:15px;font-weight:600;line-height:1.4;margin:7px 0}
+p{font-size:13px;color:#4B5563;line-height:1.5;margin:6px 0}
+small{font-size:11px;color:#6B7280}
+.page{display:none;padding:14px 14px 92px;max-width:480px;margin:auto}
+.page.active{display:block}
+.icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fillIcon{width:24px;height:24px;fill:currentColor;flex:none}
+.mainHeader{background:#fff;margin:-14px -14px 0;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:9}
+.mainHeader img{height:48px;max-width:190px;object-fit:contain}
+.headerIcons{display:flex;gap:18px;align-items:center;color:#111827}
+.headerIcons .icon{width:27px;height:27px;stroke-width:2.4}
+.hero{position:relative;color:#fff;margin:0 -14px;padding:30px 20px 58px;min-height:330px;overflow:hidden;background:linear-gradient(90deg,rgba(3,43,105,.97) 0%,rgba(3,64,150,.88) 48%,rgba(3,64,150,.12) 78%),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000&q=80&auto=format&fit=crop') center/cover}
+.hero h1{font-size:34px;line-height:1.12;font-weight:800;color:#fff;margin:0 0 12px;max-width:270px}
+.hero h1 span{color:#FFD400}
+.hero p{color:#fff;font-size:14px;font-weight:600;max-width:250px}
+.flag{position:absolute;right:-8px;top:18px;width:128px;transform:rotate(3deg);box-shadow:0 8px 20px rgba(0,0,0,.3);border-radius:4px}
+.joinBtn{display:inline-flex;align-items:center;gap:8px;background:#FFD400;color:#111827;font-weight:700;font-size:14px;padding:13px 20px;border-radius:30px;margin-top:18px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.heroSearch{display:flex;align-items:center;gap:9px;background:#fff;border-radius:14px;padding:0 8px 0 13px;margin-top:18px;height:50px;max-width:330px;color:#6B7280;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.heroSearch input{border:0!important;margin:0!important;padding:0!important;outline:0;font-size:13px}
+.heroSearch button{border:0;background:#0B5ED7;color:#fff;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.topBar{color:#fff;padding:18px;border-radius:0 0 24px 24px;margin:-14px -14px 16px;background:linear-gradient(90deg,rgba(3,55,130,.97),rgba(11,94,215,.88)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80&auto=format&fit=crop') center/cover}
+.topBar h1{color:#fff;font-size:22px}.topBar p{color:#EAF4FF}
+.topBar img{width:90px;background:#fff;border-radius:12px;padding:5px}
+.searchBox{display:flex;align-items:center;gap:9px;background:#fff;border-radius:14px;padding:0 13px;margin-top:14px;height:50px;color:#6B7280}
+.searchBox input{border:0!important;margin:0!important;padding:0!important;outline:0;font-size:13px}
+.categories{background:#fff;border-radius:26px 26px 18px 18px;margin:-34px -4px 14px;padding:18px 10px 12px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.07);display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cat{text-align:center;color:#111827;padding:8px 3px}
+.catIcon{width:58px;height:58px;border-radius:50%;margin:0 auto 9px;display:flex;align-items:center;justify-content:center;color:#fff}
+.catIcon .fillIcon{width:29px;height:29px}
+.cat b{font-size:13px;line-height:1.25;display:block}
+.cat small{font-size:10.5px;display:block;margin-top:4px;line-height:1.3}
+.stronger{position:relative;overflow:hidden;background:linear-gradient(90deg,#032B69,#06449C);color:#fff;border-radius:16px;padding:20px 16px;margin:14px 0;min-height:104px}
+.stronger h2{color:#fff;font-size:21px;margin:0}.stronger h2 span{color:#FFD400}
+.stronger p{color:#fff;font-size:11.5px;margin:4px 0 0}
+.stronger img{position:absolute;right:12px;top:16px;width:92px;border-radius:8px;transform:rotate(-2deg)}
+.mega{position:absolute;left:8px;bottom:-18px;font-size:64px;opacity:.95}
+.strongerText{margin-left:76px;max-width:230px}
+.sectionHead{display:flex;justify-content:space-between;align-items:center}
+.sectionHead a{font-weight:700}
+.latestCard{background:#fff;border-radius:16px;padding:10px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.06);margin:10px 0}
+.latestCard img{width:92px;height:76px;object-fit:cover;border-radius:12px}
+.latestCard h3{font-size:14px;margin:5px 0}
+.viewBtn{background:#0B6BFF;color:#fff;border-radius:11px;padding:11px 12px;font-weight:700;font-size:12px;white-space:nowrap}
+.formCard{background:#fff;padding:16px;border-radius:16px;margin:10px 0;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #E5E7EB;border-radius:11px;font-size:14px;background:#fff;margin-bottom:7px}
+textarea{min-height:80px}
+.btn,.btnGreen{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0B5ED7;color:#fff;padding:11px 14px;border-radius:11px;text-align:center;font-weight:600;font-size:14px;border:0;min-height:44px}
+.btnGreen{display:flex;width:100%}
+.step{color:#0B5ED7;font-weight:700;letter-spacing:1px;font-size:11px}
+.small{font-size:11px}.check{font-weight:400}.check input{width:auto}
+.headRow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.headRow .btn{padding:9px 12px;font-size:12px;min-height:auto}
+.approval{background:#E8F2FF;color:#0B3B7A;padding:11px;border-radius:12px;margin:10px 0;font-size:12px}
+.pending{background:#FFF3CD;color:#92400E;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.pill{background:#0B6BFF;color:#fff;padding:4px 9px;border-radius:7px;font-size:11px;font-weight:700}
+.menuItem{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111827;padding:14px;border-radius:14px;margin:9px 0;font-weight:600;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.menuItem small{display:block;font-weight:400;color:#6B7280;margin-top:2px}
+.menuLeft{display:flex;align-items:center;gap:12px}
+.menuIcon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.cardBody{padding:12px}
+.approve{background:#16A34A;color:#fff;padding:9px 12px;border-radius:9px;border:0;font-weight:600}
+.reject{background:#DC2626;color:#fff;padding:9px 12px;border-radius:9px;border:0;font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:12px 0}
+.stat{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.stat b{font-size:18px;color:#0B5ED7;display:block}.stat span{font-size:11px;color:#6B7280}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:9px;margin:12px 0}
+.tile{background:#fff;border-radius:16px;padding:12px 3px;text-align:center;color:#111827;font-size:11px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.tileIcon{width:44px;height:44px;border-radius:50%;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;color:#fff}
+.avatar{width:42px;height:42px;border-radius:50%;background:#E8F2FF;color:#0B5ED7;display:flex;align-items:center;justify-content:center;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:#fff;display:flex;box-shadow:0 -4px 18px rgba(0,0,0,.09);z-index:20;padding:7px 6px 10px}
+nav a{color:#6B7280;font-size:10.5px;font-weight:600;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+nav a .fillIcon{width:25px;height:25px}
+nav a:first-child{color:#0B6BFF}
+.badge{position:absolute;top:2px;right:calc(50% - 22px);background:#E11D48;color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+
+<svg style="display:none">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6H11v6H7a1 1 0 0 1-1-1v-9H3z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6v1H5v-1l2-2v-5a5 5 0 0 1 4-4.9V4a1 1 0 0 1 2 0v.1a5 5 0 0 1 4 4.9v5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21S3 15.5 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3C21 15.5 12 21 12 21z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5zM16 4.7a3.5 3.5 0 0 1 0 6.6M18.5 14.8c2 .7 3.2 2.3 3.7 5.2h-4.4c-.3-2-.9-3.7-2-5z"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><path d="M9 6V5a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1h5a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1zm2 0h2V5a1 1 0 0 0-2 0zM3 12h18v2H3z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM2 2h3l2.6 12.4A2 2 0 0 0 9.6 16H19a2 2 0 0 0 2-1.6L22.5 6H6"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4 1 9l11 5 9-4.1V16h2V9zM5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.2z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3 8h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2 8h3v3H7zm5 0h3v3h-3zm5 0h3v3h-3z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18v2.5H3zm0 4.8h18v2.5H3zm0 4.7h18V18H3z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8-1.8-1.8L12.4 12 6.2 5.8z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-8h4v8z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1.2 13.6 6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zm7 1.5V8h4.5z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4a9 9 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a9 9 0 0 1-2 1.2L16 21h-4l-.5-2.6a9 9 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6A9 9 0 0 1 3 12a9 9 0 0 1 .1-1.2l-2-1.6 2-3.4 2.4 1a9 9 0 0 1 2-1.2L8 3h4l.5 2.6a9 9 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6c.06.4.1.8.1 1.2z"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 5h2V5L6 9H4a1 1 0 0 0-1 1zm11-5.2v14.4c3-.7 5-3.5 5-7.2s-2-6.5-5-7.2zM6 17v3a2 2 0 0 0 4 0v-1.2z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2z"/></symbol>
+</svg>
+
+<section class="page" id="home">
+<div class="mainHeader"><img src="logo.png"><div class="headerIcons">
+<a href="#jobs" style="color:#111827"><svg class="fillIcon" style="width:28px;height:28px"><use href="#i-search"/></svg></a>
+<a href="#explore" style="color:#111827"><svg class="fillIcon" style="width:30px;height:30px"><use href="#i-menu"/></svg></a></div></div>
+
+<div class="hero"><img class="flag" src="https://flagcdn.com/w320/ug.png">
+<h1>All-in-One<br><span>Community</span><br>Platform</h1>
+<p>Connect. Get Help. Share. Grow.</p>
+<a class="joinBtn" href="#register">Join Our Community <svg class="fillIcon" style="width:18px;height:18px"><use href="#i-chev"/></svg></a>
+<form class="heroSearch" onsubmit="event.preventDefault();location.hash='jobs';setTimeout(function(){var s=document.getElementById('jobsSearch');s.value=document.getElementById('homeSearch').value;loadPosts('job','jobsList')},100)">
+<svg class="fillIcon" style="width:20px;height:20px"><use href="#i-search"/></svg>
+<input id="homeSearch" placeholder="Search jobs, products, help...">
+<button type="submit"><svg class="fillIcon" style="width:18px;height:18px"><use href="#i-search"/></svg></button></form>
+<p style="margin-top:12px"><a href="#login" style="color:#fff;font-weight:600">Already have an account? Login</a></p></div>
+
+<div class="categories">
+<a class="cat" href="#helpcentre"><span class="catIcon" style="background:#0B6BFF"><svg class="fillIcon"><use href="#i-users"/></svg></span><b>Community<br>Help Centre</b><small>Get and offer help</small></a>
+<a class="cat" href="#jobs"><span class="catIcon" style="background:#16A34A"><svg class="fillIcon"><use href="#i-brief"/></svg></span><b>Jobs &amp;<br>Opportunities</b><small>Find your next job</small></a>
+<a class="cat" href="#market"><span class="catIcon" style="background:#7C3AED"><svg class="fillIcon"><use href="#i-cart"/></svg></span><b>Marketplace</b><small>Buy &amp; Sell Easily</small></a>
+<a class="cat" href="#donations"><span class="catIcon" style="background:#E11D48"><svg class="fillIcon"><use href="#i-heart"/></svg></span><b>Donations &amp;<br>Fundraising</b><small>Support a cause</small></a>
+<a class="cat" href="#education"><span class="catIcon" style="background:#F97316"><svg class="fillIcon"><use href="#i-cap"/></svg></span><b>Education &amp;<br>Scholarships</b><small>Learn. Study. Grow</small></a>
+<a class="cat" href="#events"><span class="catIcon" style="background:#16A34A"><svg class="fillIcon"><use href="#i-cal"/></svg></span><b>Events &amp;<br>Community</b><small>Be part of events</small></a>
+</div>
+
+<div class="stronger"><div class="mega"><svg class="fillIcon" style="width:72px;height:72px;color:#FFD400"><use href="#i-mega"/></svg></div><div class="strongerText"><h2>Stronger <span>Together</span></h2><p>A United Uganda, A Better Tomorrow</p></div><img src="https://flagcdn.com/w320/ug.png"></div>
+
+<div class="sectionHead"><h2>Latest Opportunities</h2><a href="#jobs">View All →</a></div>
+<div class="latestCard"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80&auto=format&fit=crop">
+<div style="flex:1"><span class="pill">Job</span><h3>ICT Assistant Needed</h3><small>Kampala, Uganda &nbsp;•&nbsp; 2 days ago</small></div>
+<a class="viewBtn" href="#jobs">View Details</a></div>
+<div class="latestCard"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80&auto=format&fit=crop">
+<div style="flex:1"><span class="pill" style="background:#7C3AED">Market</span><h3>Latest Products</h3><small>Buy and sell near you</small></div>
+<a class="viewBtn" href="#market">View Details</a></div>
+</section>
+
+<section class="page" id="explore"><div class="topBar"><p>Discover</p><h1>Explore</h1>
+<form class="searchBox" onsubmit="event.preventDefault();location.hash='market';setTimeout(function(){var s=document.getElementById('marketSearch');s.value=document.getElementById('exploreSearch').value;loadPosts('product','marketList')},100)"><svg class="fillIcon"><use href="#i-search"/></svg><input id="exploreSearch" placeholder="Search products, jobs, help..."></form></div>
+<div class="categories" style="margin-top:0">
+<a class="cat" href="#helpcentre"><span class="catIcon" style="background:#0B6BFF"><svg class="fillIcon"><use href="#i-users"/></svg></span><b>Help Centre</b><small>Get help</small></a>
+<a class="cat" href="#jobs"><span class="catIcon" style="background:#16A34A"><svg class="fillIcon"><use href="#i-brief"/></svg></span><b>Jobs</b><small>Opportunities</small></a>
+<a class="cat" href="#market"><span class="catIcon" style="background:#7C3AED"><svg class="fillIcon"><use href="#i-cart"/></svg></span><b>Marketplace</b><small>Buy &amp; sell</small></a>
+<a class="cat" href="#donations"><span class="catIcon" style="background:#E11D48"><svg class="fillIcon"><use href="#i-heart"/></svg></span><b>Donations</b><small>Support</small></a>
+<a class="cat" href="#education"><span class="catIcon" style="background:#F97316"><svg class="fillIcon"><use href="#i-cap"/></svg></span><b>Education</b><small>Scholarships</small></a>
+<a class="cat" href="#events"><span class="catIcon" style="background:#16A34A"><svg class="fillIcon"><use href="#i-cal"/></svg></span><b>Events</b><small>Community</small></a></div>
+<a class="menuItem" href="#about"><span>About HelpHub UG</span><svg class="fillIcon"><use href="#i-chev"/></svg></a></section>
+
+<section class="page" id="education"><div class="topBar"><p>Learn. Study. Grow</p><h1>Education &amp; Scholarships</h1></div>
+<div class="formCard"><h3>Scholarships coming soon</h3><p>Education opportunities will appear here after Admin approval.</p><a class="btn" href="#jobs">View Opportunities</a></div></section>
+<section class="page" id="events"><div class="topBar"><p>Be part of events</p><h1>Events &amp; Community</h1></div>
+<div class="formCard"><h3>Community events coming soon</h3><p>Events will appear here after Admin approval.</p><a class="btn" href="#helpcentre">Community Help</a></div></section>
+
+<section class="page" id="register"><div class="formCard"><img src="logo.png" style="width:150px;max-width:75%"><p class="step">STEP 1 OF 2</p><h1>Create Account</h1><label>Account type / Role</label><select id="regRole"><option>user</option><option>organisation</option><option>employer</option><option>seller</option><option>volunteer</option></select><label>Full name / Organisation</label><input id="regName"><label>Email</label><input id="regEmail" type="email"><label>Phone</label><input id="regPhone"><label>District</label><select id="regDistrict"><option>Kampala</option><option>Wakiso</option><option>Other</option></select><label>Password</label><input id="regPassword" type="password"><label>Confirm</label><input id="regConfirm" type="password"><label class="check"><input type="checkbox" id="agreeTerms"> I agree to <a href="#terms">Terms of Service</a>, <a href="#privacy">Privacy Policy</a> and admin approval.</label><a class="btn" href="#" onclick="registerUser(event)" style="display:flex">Continue</a></div></section>
+<section class="page" id="register2"><div class="formCard"><p class="step">STEP 2 OF 2</p><h1>Interests</h1><label class="check"><input type="checkbox"> Community</label><label class="check"><input type="checkbox"> Jobs</label><label class="check"><input type="checkbox"> Marketplace</label><label>Profile photo</label><input type="file" accept="image/*"><label>Bio</label><textarea></textarea><a class="btn" href="#dashboard" style="display:flex;margin:7px 0">Finish as User</a><a class="btnGreen" href="#orgdashboard">Finish as Organisation</a></div></section>
+<section class="page" id="login"><div class="formCard"><img src="logo.png" style="width:150px;max-width:75%"><p class="step">WELCOME BACK</p><h1>Sign In</h1><label>Email</label><input id="loginEmail" type="email"><label>Password</label><input id="loginPassword" type="password"><p><a href="#forgot">Forgot password?</a></p><a class="btn" href="#" onclick="loginUser(event)" style="display:flex;margin:7px 0">Login</a><p class="small" style="text-align:center">New? <a href="#register">Register Free</a></p></div></section>
+<section class="page" id="forgot"><div class="formCard"><h1>Password Recovery</h1><label>Email</label><input id="forgotEmail" type="email"><a class="btn" href="#login" style="display:flex">Send Reset Link</a></div></section>
+<section class="page" id="pending"><div class="formCard"><span class="pending">PENDING APPROVAL</span><h1>Submitted Successfully</h1><p>Not public yet. Admin will check first.</p><a class="btn" href="#dashboard" style="display:flex">Dashboard</a></div></section>
+<section class="page" id="terms"><div class="formCard"><h1>Terms of Service</h1><p>Use this platform respectfully. Posts need admin approval. Fake jobs, scams and illegal items are not allowed.</p><a class="btn" href="#register">Back to Register</a></div></section>
+<section class="page" id="privacy"><div class="formCard"><h1>Privacy Policy</h1><p>We use your information to manage your account and platform services. We do not sell your personal information.</p><a class="btn" href="#register">Back to Register</a></div></section>
+
+<section class="page" id="dashboard"><div class="topBar"><img src="logo.png"><p>Hello, Cosmas</p><h1>User Dashboard</h1><p>What do you want to do today?</p>
+<div class="searchBox"><svg class="fillIcon"><use href="#i-search"/></svg><input placeholder="Search jobs, products, help..." onfocus="location.hash='jobs'"></div></div>
+<div class="stats"><div class="stat"><b>0</b><span>My Posts</span></div><div class="stat"><b>0</b><span>Applications</span></div><div class="stat"><b>0</b><span>Alerts</span></div></div>
+<div class="approval">Posts stay Pending until Admin approves.</div><h2>Quick Access</h2>
+<div class="tiles">
+<a class="tile" href="#helpcentre"><span class="tileIcon" style="background:#0B6BFF"><svg class="fillIcon"><use href="#i-users"/></svg></span>Help</a>
+<a class="tile" href="#jobs"><span class="tileIcon" style="background:#16A34A"><svg class="fillIcon"><use href="#i-brief"/></svg></span>Jobs</a>
+<a class="tile" href="#market"><span class="tileIcon" style="background:#7C3AED"><svg class="fillIcon"><use href="#i-cart"/></svg></span>Market</a>
+<a class="tile" href="#profile"><span class="tileIcon" style="background:#F97316"><svg class="fillIcon"><use href="#i-user"/></svg></span>Profile</a></div>
+<a class="menuItem" href="#request"><span>+ Request Help</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#applications"><span>My Applications</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#trackhelp"><span>My Posts<small>Pending and approved</small></span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#notifications"><span>Notifications</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#messages"><span>Messages</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#home" onclick="logoutUser()"><span>Logout</span><svg class="fillIcon"><use href="#i-chev"/></svg></a></section>
+
+<section class="page" id="orgdashboard"><div class="topBar"><p>Organisation</p><h1>Organisation Dashboard</h1></div><div class="approval">Organisation posts need Admin approval.</div>
+<a class="menuItem" href="#postjob"><span>Post Jobs / Internships</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#applications"><span>Applications</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#helpcentre"><span>Community Help Centre</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#sell"><span>Marketplace</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#home" onclick="logoutUser()"><span>Logout</span><svg class="fillIcon"><use href="#i-chev"/></svg></a></section>
+
+<section class="page" id="admin"><div class="topBar"><p>Admin only</p><h1>Admin Dashboard</h1><p>Only you approve.</p></div>
+<div class="headRow"><h2>Pending Posts</h2><a class="btn" href="#home">View Site</a></div><div id="pendingList"><p>Loading pending posts...</p></div>
+<a class="menuItem" href="#adminusers"><span>Manage Registered Users</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#adminstats"><span>Website Statistics</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#home" onclick="logoutUser()"><span>Logout</span><svg class="fillIcon"><use href="#i-chev"/></svg></a></section>
+
+<section class="page" id="notifications"><h1>Notifications</h1><div class="formCard"><h3>New Job Opportunities</h3><p>Check latest approved jobs.</p><a class="btn" href="#jobs">View</a></div></section>
+<section class="page" id="messages"><h1>Messages</h1><div class="formCard" style="text-align:center"><svg class="fillIcon" style="width:38px;height:38px;color:#0B5ED7"><use href="#i-chat"/></svg><p>No messages yet.</p></div></section>
+<section class="page" id="profile"><div class="topBar"><p>My Account</p><h1>My Profile</h1></div><div class="formCard" style="text-align:center"><div class="avatar" style="margin:auto;width:58px;height:58px;font-size:22px">C</div><h3>Cosmas</h3><p>Kampala, Uganda</p><span class="pill">Active</span></div>
+<a class="menuItem" href="#dashboard"><span class="menuLeft"><span class="menuIcon" style="background:#7C3AED"><svg class="fillIcon"><use href="#i-chart"/></svg></span>My Dashboard</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#trackhelp"><span class="menuLeft"><span class="menuIcon" style="background:#0B6BFF"><svg class="fillIcon"><use href="#i-file"/></svg></span>My Posts</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#applications"><span>My Applications</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#messages"><span>Messages</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#editprofile"><span>Edit Account Information</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#changepassword"><span>Change Password</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#verification"><span>Account Verification</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#settings"><span class="menuLeft"><span class="menuIcon" style="background:#374151"><svg class="fillIcon"><use href="#i-settings"/></svg></span>Settings</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#admin"><span class="menuLeft"><span class="menuIcon" style="background:#DC2626"><svg class="fillIcon"><use href="#i-shield"/></svg></span>Admin Dashboard</span><svg class="fillIcon"><use href="#i-chev"/></svg></a></section>
+<section class="page" id="editprofile"><div class="formCard"><h1>Edit Profile</h1><label>Name</label><input value="Cosmas"><label>Phone</label><input><label>Bio</label><textarea></textarea><a class="btn" href="#profile" style="display:flex">Save</a></div></section>
+<section class="page" id="changepassword"><div class="formCard"><h1>Change Password</h1><label>Current</label><input type="password"><label>New</label><input type="password"><a class="btn" href="#profile" style="display:flex">Change</a></div></section>
+<section class="page" id="verification"><div class="formCard"><h1>Verification</h1><label>ID photo</label><input type="file" accept="image/*"><a class="btn" href="#pending" style="display:flex">Submit</a></div></section>
+<section class="page" id="activity"><h1>Activity History</h1><div class="formCard"><span class="pending">PENDING</span><h3>Post submitted</h3></div></section>
+<section class="page" id="adminusers"><h1>Manage Users</h1><div class="searchBox" style="margin:10px 0"><svg class="fillIcon"><use href="#i-search"/></svg><input placeholder="Search users..."></div><div class="formCard"><h3>Cosmas</h3><a class="approve" href="#adminusers">Verify</a> <a class="reject" href="#adminusers">Suspend</a></div></section>
+<section class="page" id="adminstats"><h1>Statistics</h1><div class="stats"><div class="stat"><b>0</b><span>Users</span></div><div class="stat"><b>0</b><span>Posts</span></div><div class="stat"><b>0</b><span>Jobs</span></div></div></section>
+<section class="page" id="settings"><h1>Settings</h1><div class="formCard"><label class="check"><input type="checkbox" checked> Notifications</label><a class="btn" href="#dashboard" style="display:flex">Save</a></div></section>
+<section class="page" id="about"><h1>About</h1><div class="formCard"><p>Founded by Cosmas, Kampala.</p></div></section>
+
+<section class="page" id="helpcentre"><div class="topBar"><p>Community</p><h1>Community Help Centre</h1></div>
+<a class="menuItem" href="#request"><span>Submit Help Request</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#campaign"><span>Request Donations</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#volunteer"><span>Volunteer Registration</span><svg class="fillIcon"><use href="#i-chev"/></svg></a>
+<a class="menuItem" href="#trackhelp"><span>Track Help Requests</span><svg class="fillIcon"><use href="#i-chev"/></svg></a></section>
+<section class="page" id="campaign"><div class="formCard"><h1>Request Donations</h1><label>Title</label><input id="campaignTitle"><label>Amount needed</label><input id="campaignPrice"><label>Description</label><textarea id="campaignDesc"></textarea><label>Photo (optional)</label><input type="file" id="campaignImage" accept="image/*"><a class="btn" href="#" onclick="submitPost(event,'campaign','campaignTitle','campaignDesc','campaignPrice','','campaignImage')" style="display:flex">Submit</a></div></section>
+<section class="page" id="volunteer"><div class="formCard"><h1>Volunteer Registration</h1><label>Name</label><input><label>Skills</label><select><option>Teaching</option><option>Health</option><option>Other</option></select><a class="btn" href="#pending" style="display:flex">Register</a></div></section>
+<section class="page" id="trackhelp"><h1>My Posts</h1><div id="myPosts"></div></section>
+<section class="page" id="request"><div class="formCard"><h1>Submit Help Request</h1><label>Title</label><input id="helpTitle"><label>Category</label><select id="helpCategory"><option>Food</option><option>Medical</option><option>School Fees</option></select><label>Description</label><textarea id="helpDesc"></textarea><label>Photo (optional)</label><input type="file" id="helpImage" accept="image/*"><a class="btn" href="#" onclick="submitPost(event,'help','helpTitle','helpDesc','', 'helpCategory','helpImage')" style="display:flex">Submit</a></div></section>
+
+<section class="page" id="jobs"><div class="topBar"><p>Opportunities</p><h1>Jobs &amp; Opportunities</h1>
+<div class="searchBox"><svg class="fillIcon"><use href="#i-search"/></svg><input id="jobsSearch" placeholder="Search jobs..." oninput="loadPosts('job','jobsList')"></div></div>
+<div class="headRow"><h2>Latest Jobs</h2><a class="btn" href="#postjob">+ Post Job</a></div><div class="grid" id="jobsList"><p>Loading jobs...</p></div></section>
+<section class="page" id="postjob"><div class="formCard"><h1>Post Job</h1><label>Title</label><input id="jobTitle"><label>Salary / Pay</label><input id="jobPrice" placeholder="UGX 400,000"><label>Description</label><textarea id="jobDesc"></textarea><label>Photo (optional)</label><input type="file" id="jobImage" accept="image/*"><a class="btn" href="#" onclick="submitPost(event,'job','jobTitle','jobDesc','jobPrice','','jobImage')" style="display:flex">Submit</a></div></section>
+<section class="page" id="apply"><div class="formCard"><h1>Apply</h1><label>Name</label><input><label>Upload CV</label><input type="file" accept=".pdf,image/*"><a class="btn" href="#applications" style="display:flex">Submit Application</a></div></section>
+<section class="page" id="applications"><h1>My Applications</h1><div class="formCard"><span class="pending">PENDING</span><h3>Shop Assistant</h3></div></section>
+
+<section class="page" id="market"><div class="topBar"><p>Buy and Sell</p><h1>Marketplace</h1>
+<div class="searchBox"><svg class="fillIcon"><use href="#i-search"/></svg><input id="marketSearch" placeholder="Search products..." oninput="loadPosts('product','marketList')"></div></div>
+<div class="headRow"><h2>Latest Products</h2><a class="btn" href="#sell">+ Add Product</a></div><div class="grid" id="marketList"><p>Loading products...</p></div></section>
+<section class="page" id="sell"><div class="formCard"><h1>Add Product</h1><label>Title</label><input id="productTitle"><label>Price</label><input id="productPrice" placeholder="UGX 350,000"><label>Description</label><textarea id="productDesc"></textarea><label>Upload images</label><input type="file" id="productImage" accept="image/*"><a class="btn" href="#" onclick="submitPost(event,'product','productTitle','productDesc','productPrice','','productImage')" style="display:flex">Submit</a></div></section>
+<section class="page" id="seller"><div class="formCard" style="text-align:center"><h3>Kampala Seller</h3></div><a class="btn" href="https://wa.me/256755928362" style="display:flex">Contact Seller</a></section>
+<section class="page" id="report"><div class="formCard"><h1>Report Listing</h1><label>Reason</label><select><option>Fake</option><option>Scam</option></select><a class="btn" href="#pending" style="display:flex;background:#DC2626">Submit Report</a></div></section>
+<section class="page" id="donations"><div class="topBar"><p>Support a cause</p><h1>Donations &amp; Fundraising</h1></div><div class="formCard"><p>Fundraising campaigns will appear here.</p><a class="btn" href="#campaign">Request Donations</a></div></section>
+<section class="page" id="detail"><a class="btn" href="#" onclick="history.back();return false">Back</a><div id="detailBox" style="margin-top:12px"></div></section>
+
+<nav>
+<a href="#home"><svg class="fillIcon"><use href="#i-home"/></svg>Home</a>
+<a href="#explore"><svg class="fillIcon"><use href="#i-grid"/></svg>Explore</a>
+<a href="#notifications"><svg class="fillIcon"><use href="#i-bell"/></svg><span class="badge">3</span>Notifications</a>
+<a href="#profile"><svg class="fillIcon"><use href="#i-user"/></svg>Account</a>
+<a href="#donations"><svg class="fillIcon"><use href="#i-heart"/></svg>Donate</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://siqvsvwjdhqqtstcdqkc.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_eSLH28nfb8bH1PUdvvDKzA_LCFyTm8s";
+const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function esc(t){return (t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function showPage(){var id=(location.hash||'#home').slice(1);var page=document.getElementById(id)||document.getElementById('home');document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});page.classList.add('active');window.scrollTo(0,0);if(id==='jobs')loadPosts('job','jobsList');if(id==='market')loadPosts('product','marketList');if(id==='admin')loadPending();if(id==='trackhelp')loadMyPosts()}
+window.addEventListener('hashchange',showPage);showPage();
+async function registerUser(e){e.preventDefault();var name=document.getElementById('regName').value.trim(),email=document.getElementById('regEmail').value.trim(),phone=document.getElementById('regPhone').value.trim(),district=document.getElementById('regDistrict').value,role=document.getElementById('regRole').value,password=document.getElementById('regPassword').value;if(!name||!email||!password){alert('Fill name, email and password');return}if(password!==document.getElementById('regConfirm').value){alert('Passwords do not match');return}if(!document.getElementById('agreeTerms').checked){alert('Agree to Terms first');return}var result=await supabaseClient.auth.signUp({email:email,password:password});if(result.error){alert(result.error.message);return}if(result.data.user){var save=await supabaseClient.from('profiles').insert({id:result.data.user.id,name:name,email:email,phone:phone,district:district,role:role,status:'pending'});if(save.error){alert('Account created, but profile not saved: '+save.error.message);return}}alert('Account created. Now login.');location.hash='login'}
+async function loginUser(e){e.preventDefault();var email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(!email||!password){alert('Fill email and password');return}var result=await supabaseClient.auth.signInWithPassword({email:email,password:password});if(result.error){alert(result.error.message);return}var profile=await supabaseClient.from('profiles').select('*').eq('id',result.data.user.id).single();if(profile.data&&profile.data.role==='admin'){location.hash='admin'}else if(profile.data&&(profile.data.role==='organisation'||profile.data.role==='employer')){location.hash='orgdashboard'}else{location.hash='dashboard'}}
+async function logoutUser(){await supabaseClient.auth.signOut()}
+async function submitPost(e,type,titleId,descId,priceId,categoryId,imageId){e.preventDefault();var userResult=await supabaseClient.auth.getUser(),user=userResult.data.user;if(!user){alert('Login first');location.hash='login';return}var title=document.getElementById(titleId).value.trim();if(!title){alert('Fill title');return}var imageUrl='',file=imageId?document.getElementById(imageId).files[0]:null;if(file){var path=user.id+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9.]/g,'_');var upload=await supabaseClient.storage.from('post-images').upload(path,file);if(upload.error){alert('Photo upload failed: '+upload.error.message);return}imageUrl=supabaseClient.storage.from('post-images').getPublicUrl(path).data.publicUrl}var result=await supabaseClient.from('posts').insert({user_id:user.id,type:type,title:title,description:document.getElementById(descId).value.trim(),price:priceId?document.getElementById(priceId).value.trim():'',category:categoryId?document.getElementById(categoryId).value:'',image_url:imageUrl,status:'pending'});if(result.error){alert(result.error.message);return}location.hash='pending'}
+async function loadPosts(type,elementId){var box=document.getElementById(elementId),searchBox=document.getElementById(type==='job'?'jobsSearch':'marketSearch'),q=searchBox?searchBox.value.trim().toLowerCase():'';var result=await supabaseClient.from('posts').select('*').eq('type',type).eq('status','approved').order('created_at',{ascending:false});if(result.error){box.innerHTML='<p>'+esc(result.error.message)+'</p>';return}var posts=result.data.filter(function(p){return !q||(p.title+' '+p.description+' '+p.price+' '+(p.category||'')).toLowerCase().includes(q)});if(!posts.length){box.innerHTML='<p>No results found.</p>';return}window.allPosts=window.allPosts||{};posts.forEach(function(p){window.allPosts[p.id]=p});box.innerHTML=posts.map(function(p){return '<div class="card" style="cursor:pointer" onclick="openDetail(\''+p.id+'\')">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:120px;object-fit:cover">':'')+'<div class="cardBody"><span class="pill">'+esc(p.type.toUpperCase())+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p>'+(p.price?'<p><b>'+esc(p.price)+'</b></p>':'')+'</div></div>'}).join('')}
+async function applyPost(postId,posterId,type){var u=await supabaseClient.auth.getUser();if(!u.data.user){alert('Login first');location.hash='#login';return}if(u.data.user.id===posterId){alert('This is your own post');return}var msg=prompt(type==='help'?'How can you help?':'Why are you good for this job?');if(!msg)return;var r=await supabaseClient.from('applications').insert({post_id:postId,applicant_id:u.data.user.id,poster_id:posterId,message:msg});if(r.error){alert(r.error.message);return}alert('Sent! The poster will contact you.')}
+async function openDetail(id){var p=window.allPosts[id];if(!p)return;var box=document.getElementById('detailBox'),action='';if(p.type==='job'){action='<a class="btnGreen" href="#apply">Apply Now</a>'}else{var prof=await supabaseClient.from('profiles').select('name,phone').eq('id',p.user_id).single();if(prof.data&&prof.data.phone){var phone=prof.data.phone.replace(/\D/g,'');if(phone.startsWith('0'))phone='256'+phone.slice(1);action='<a class="btnGreen" href="https://wa.me/'+phone+'" target="_blank">Contact on WhatsApp</a><button class="btn" style="width:100%;margin-top:9px" onclick="applyPost(\''+p.id+'\',\''+p.user_id+'\',\''+p.type+'\')">Apply / I Can Help</button><p class="small">Posted by '+esc(prof.data.name||'')+'</p>'}else{action='<p>No phone number for this poster.</p>'}}box.innerHTML='<div class="card">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;max-height:300px;object-fit:cover">':'')+'<div class="cardBody"><span class="pill">'+esc(p.type.toUpperCase())+'</span><h1>'+esc(p.title)+'</h1>'+(p.price?'<p><b>'+esc(p.price)+'</b></p>':'')+'<p>'+esc(p.description)+'</p>'+action+'</div></div>';location.hash='detail'}
+async function loadPending(){var box=document.getElementById('pendingList');var result=await supabaseClient.from('posts').select('*').eq('status','pending').order('created_at',{ascending:false});if(result.error){box.innerHTML='<p>'+esc(result.error.message)+'</p>';return}if(!result.data.length){box.innerHTML='<div class="formCard"><p>No pending posts.</p></div>';return}box.innerHTML=result.data.map(function(p){return '<div class="formCard"><span class="pending">PENDING</span><h3>'+esc(p.type)+': '+esc(p.title)+'</h3>'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:160px;object-fit:cover;border-radius:11px">':'')+'<p>'+esc(p.description)+'</p><p>'+esc(p.price)+'</p><button class="approve" onclick="approvePost(\''+p.id+'\')">Approve</button> <button class="reject" onclick="rejectPost(\''+p.id+'\')">Reject</button></div>'}).join('')}
+async function approvePost(id){var r=await supabaseClient.from('posts').update({status:'approved'}).eq('id',id);if(r.error){alert(r.error.message);return}alert('Approved');loadPending()}
+async function rejectPost(id){var r=await supabaseClient.from('posts').update({status:'rejected'}).eq('id',id);if(r.error){alert(r.error.message);return}alert('Rejected');loadPending()}
+async function loadMyPosts(){var box=document.getElementById('myPosts'),u=await supabaseClient.auth.getUser();if(!u.data.user){box.innerHTML='<p>Login first.</p>';return}var result=await supabaseClient.from('posts').select('*').eq('user_id',u.data.user.id).order('created_at',{ascending:false});if(result.error){box.innerHTML='<p>'+esc(result.error.message)+'</p>';return}if(!result.data.length){box.innerHTML='<p>No posts yet.</p>';return}box.innerHTML=result.data.map(function(p){return '<div class="formCard">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:140px;object-fit:cover;border-radius:11px">':'')+'<p><span class="pending">'+esc(p.status.toUpperCase())+'</span> <span class="pill">'+esc(p.type.toUpperCase())+'</span></p><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><p>'+esc(p.price)+'</p><button class="reject" onclick="deleteMyPost(\''+p.id+'\')">Delete</button></div>'}).join('')}
+async function deleteMyPost(id){if(!confirm('Delete this post?'))return;var r=await supabaseClient.from('posts').delete().eq('id',id);if(r.error){alert(r.error.message);return}alert('Deleted');loadMyPosts()}
+</script></body></html>
